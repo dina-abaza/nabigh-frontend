@@ -1,3 +1,33 @@
+export type NotificationType =
+  | 'teacher_application.submitted'
+  | 'teacher_application.approved'
+  | 'teacher_application.rejected'
+  | 'course.submitted'
+  | 'course.published'
+  | 'course.rejected'
+  | 'payment.paid'
+  | 'payment.failed'
+  | 'payment.refunded'
+  | 'user.registered';
+
+export interface AppNotification {
+  _id: string;
+  user: string;
+  type: NotificationType;
+  title: string;
+  body: string;
+  data?: {
+    courseId?: string;
+    applicationId?: string;
+    paymentId?: string;
+    userId?: string;
+    [key: string]: string | undefined;
+  };
+  readAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Pagination {
   page: number;
   limit: number;
